@@ -1,0 +1,237 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.typeSwitcher {
+    display: flex;
+    background: var(--bg-surface-lighter);
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
+}
+
+.radioLabel {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+}
+
+.radioInput {
+    position: absolute;
+    opacity: 0;
+}
+
+.radioText {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s;
+    color: var(--text-secondary);
+}
+
+.radioInput:checked+.radioText {
+    background: var(--bg-surface);
+    color: var(--accent-cyan);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.input,
+.select,
+.textarea {
+    background: var(--bg-surface-lighter);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+    border-color: var(--accent-blue);
+}
+
+.inputError {
+    border-color: var(--danger) !important;
+}
+
+.error {
+    font-size: 0.75rem;
+    color: var(--danger);
+}
+
+.textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.fileUpload {
+    border: 2px dashed var(--glass-border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.fileUpload:hover {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: var(--accent-cyan);
+}
+
+.fileInput {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.submitBtn {
+    background: var(--primary-gradient);
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: var(--shadow-glow);
+    margin-top: 10px;
+}
+
+.submitBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.formFooter {
+    position: sticky;
+    bottom: -28px;
+    /* Offset for modal body padding */
+    margin: 10px -28px -28px -28px;
+    padding: 20px 28px;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    z-index: 20;
+}
+
+.ocrBtn {
+    margin-top: 12px;
+    background: rgba(0, 198, 255, 0.1);
+    border: 1px dashed var(--accent-cyan);
+    padding: 10px;
+    border-radius: 10px;
+    color: var(--accent-cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.ocrBtn:hover {
+    background: rgba(0, 198, 255, 0.2);
+}
+
+.ocrBtn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.scanning {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.6;
+    }
+}
+
+.suggestions {
+    margin-top: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.suggestionTitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.suggestionGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.suggestionGrid button {
+    background: var(--bg-surface);
+    border: 1px solid var(--glass-border);
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.suggestionGrid button:hover {
+    border-color: var(--accent-cyan);
+    background: var(--bg-surface-lighter);
+}
